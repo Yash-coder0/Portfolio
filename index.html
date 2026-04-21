@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YASHRAJ JAGATAP | Frontend Developer & AI Enthusiast</title>
+    
+    <!-- Google Fonts & External CSS Links -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFAF5',
+                        creamwarm: '#F8F4EF',
+                        navy: '#1A1A2E',
+                        terracotta: '#E8622A',
+                        amber: '#F5C842',
+                        muted: '#6B7280',
+                        bordercolor: '#E8E0D5',
+                    },
+                    fontFamily: {
+                        syne: ['Outfit', 'sans-serif'],
+                        dm: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- 1. NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 bg-cream border-b border-bordercolor py-4 transition-all duration-300">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0">
+            <div class="flex justify-between items-center">
+                
+                <!-- Logo -->
+                <a href="#home" class="font-syne font-bold text-2xl text-navy">
+                    YJ<span class="text-terracotta">·</span>
+                </a>
+                
+                <!-- Desktop nav -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link uppercase font-dm text-sm tracking-[0.08em] active">Home</a>
+                    <a href="#about" class="nav-link uppercase font-dm text-sm tracking-[0.08em]">About</a>
+                    <a href="#skills" class="nav-link uppercase font-dm text-sm tracking-[0.08em]">Skills</a>
+                    <a href="#projects" class="nav-link uppercase font-dm text-sm tracking-[0.08em]">Projects</a>
+                    <a href="#achievements" class="nav-link uppercase font-dm text-sm tracking-[0.08em]">Achievements</a>
+                    <a href="#contact" class="nav-link uppercase font-dm text-sm tracking-[0.08em]">Contact</a>
+                </div>
+
+                <!-- Right Button -->
+                <div class="hidden lg:block">
+                    <button class="bg-navy text-cream font-syne px-6 py-2.5 rounded-none hover:bg-terracotta transition-colors duration-300 touch-target resume-trigger border-0">
+                        Request Resume
+                    </button>
+                </div>
+
+                <!-- Hamburger -->
+                <div class="lg:hidden flex items-center">
+                    <button id="menu-toggle" class="text-navy text-2xl p-2 touch-target outline-none border-0 bg-transparent">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-overlay"></div>
+    <div id="mobile-menu-drawer" class="flex flex-col p-6">
+        <div class="flex justify-between items-center mb-10">
+            <a href="#home" class="font-syne font-bold text-2xl text-navy">YJ<span class="text-terracotta">·</span></a>
+            <button id="menu-close" class="text-navy text-2xl p-2 touch-target outline-none border-0 bg-transparent"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex flex-col space-y-6">
+            <a href="#home" class="nav-link mobile-link uppercase font-dm text-lg text-navy tracking-[0.08em] hover:text-terracotta">Home</a>
+            <a href="#about" class="nav-link mobile-link uppercase font-dm text-lg text-navy tracking-[0.08em] hover:text-terracotta">About</a>
+            <a href="#skills" class="nav-link mobile-link uppercase font-dm text-lg text-navy tracking-[0.08em] hover:text-terracotta">Skills</a>
+            <a href="#projects" class="nav-link mobile-link uppercase font-dm text-lg text-navy tracking-[0.08em] hover:text-terracotta">Projects</a>
+            <a href="#achievements" class="nav-link mobile-link uppercase font-dm text-lg text-navy tracking-[0.08em] hover:text-terracotta">Achievements</a>
+            <a href="#contact" class="nav-link mobile-link uppercase font-dm text-lg text-navy tracking-[0.08em] hover:text-terracotta">Contact</a>
+        </div>
+        <div class="mt-auto pt-6 border-t border-bordercolor">
+            <button class="w-full bg-navy text-cream font-syne px-6 py-4 rounded-none hover:bg-terracotta transition-colors duration-300 border-0 resume-trigger">
+                Request Resume
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 2. HERO -->
+    <section id="home" class="relative min-h-screen bg-cream flex items-center pt-24 pb-16 overflow-hidden">
+        <div class="hero-pattern"></div>
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0 w-full relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-10 md:py-0">
+                
+                <!-- Left Content -->
+                <div class="w-full md:w-[55%] hero-left-col text-center md:text-left flex flex-col items-center md:items-start" data-aos="fade-up">
+                    
+                    <span class="inline-block bg-navy text-amber font-dm text-[12px] uppercase tracking-wider px-4 py-1.5 rounded-full mb-6 relative z-10">
+                        Computer Engineering · RIT Sangli
+                    </span>
+                    
+                    <h1 class="hero-title text-fluid-h1 font-syne text-navy mb-4 relative z-10 text-center md:text-left">
+                        <span class="block font-normal text-muted" data-aos="fade-up" data-aos-delay="250">Hi, I'm</span>
+                        <span class="block font-[800]" data-aos="fade-up" data-aos-delay="400">Yashraj</span>
+                        <div class="flex flex-col" data-aos="fade-up" data-aos-delay="550">
+                            <span class="font-[800] block">Jagatap<span class="text-terracotta">.</span></span>
+                            <span class="animated-underline mx-auto md:mx-0"></span>
+                        </div>
+                    </h1>
+                    
+                    <h2 class="text-fluid-sub font-dm text-muted mb-4 relative z-10" data-aos="fade-up" data-aos-delay="700">
+                        Web Developer · AI Enthusiast · Problem Solver
+                    </h2>
+                    
+                    <p class="font-dm text-[#4B5563] text-base md:text-lg max-w-[480px] relative z-10 leading-relaxed text-center md:text-left" data-aos="fade-up" data-aos-delay="850">
+                        I build clean web experiences and explore AI — from hackathon stages to client projects.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 mt-10 relative z-10 w-full" data-aos="fade-up" data-aos-delay="1000">
+                        <a href="#projects" class="w-full sm:w-auto bg-terracotta text-cream px-8 py-3 rounded-[2px] font-syne hover:bg-[#C9522A] transition-colors font-semibold touch-target justify-center text-center">
+                            View Projects
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto bg-transparent border-[2px] border-solid border-navy text-navy px-8 py-3 rounded-[2px] font-syne hover:bg-navy hover:text-cream transition-colors font-semibold touch-target justify-center text-center">
+                            Let's Talk
+                        </a>
+                    </div>
+                    
+                    <!-- Socials -->
+                    <div class="flex space-x-4 justify-center md:justify-start mt-8 relative z-10" data-aos="fade-up" data-aos-delay="1150">
+                        <a href="https://www.linkedin.com/in/yashraj-jagatap/" target="_blank" class="social-square"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
+                        <a href="https://github.com/Yash-coder0" target="_blank" class="social-square"><i class="fa-brands fa-github text-lg"></i></a>
+                        <a href="https://leetcode.com/u/Yashraj_Jagatap/" target="_blank" class="social-square"><i class="fas fa-code text-lg"></i></a>
+                        <a href="https://www.instagram.com/yaitsyashraj" target="_blank" class="social-square"><i class="fa-brands fa-instagram text-lg"></i></a>
+                        <a href="mailto:ypjagatap5427@gmail.com" class="social-square"><i class="fa-solid fa-envelope text-lg"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="w-full md:w-[45%] hero-right-col flex justify-center relative" data-aos="fade-left" data-aos-duration="800">
+                    <div class="watermark lg:block hidden">YJ</div>
+                    <div class="profile-wrapper">
+                        <img src="assets/yashraj_1.jpeg" alt="Yashraj Jagatap" class="profile-shape object-cover w-[280px] h-[300px] md:w-[360px] md:h-[400px] lg:w-[420px] lg:h-[460px]">
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="about" class="bg-white py-24 select-none">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-12 relative z-10">
+                
+                <!-- Left: Statement (No Block Wrapper) -->
+                <div class="flex flex-col justify-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="border-l-[4px] border-terracotta pl-8 mb-10">
+                        <div class="font-syne text-[6rem] text-terracotta leading-[0.5] mb-8">“</div>
+                        <h3 class="font-syne italic text-[1.5rem] font-semibold text-navy leading-snug mb-6">
+                            I don't just write code. I solve problems.
+                        </h3>
+                        <p class="font-dm text-muted text-[1rem] leading-[1.8] m-0">
+                            I am currently studying B.Tech in Computer Engineering at Rajarambapu Institute of Technology (CGPA: 8.94). I am deeply passionate about web development and AI, constantly seeking opportunities to grow by actively participating in hackathons, working on client projects, and engaging with coding clubs.
+                        </p>
+                    </div>
+
+                    <!-- Small Stat Counters below statement -->
+                    <div class="flex items-center gap-6 mt-4">
+                        <div class="flex flex-col">
+                            <span class="font-syne font-bold text-[2.5rem] text-terracotta leading-none">3+</span>
+                            <span class="font-dm text-muted text-[0.875rem] mt-1">Projects Live</span>
+                        </div>
+                        <div class="w-[1px] h-[40px] bg-bordercolor"></div>
+                        <div class="flex flex-col">
+                            <span class="font-syne font-bold text-[2.5rem] text-terracotta leading-none">115+</span>
+                            <span class="font-dm text-muted text-[0.875rem] mt-1">LeetCode Solved</span>
+                        </div>
+                        <div class="w-[1px] h-[40px] bg-bordercolor"></div>
+                        <div class="flex flex-col">
+                            <span class="font-syne font-bold text-[2.5rem] text-terracotta leading-none">8.94</span>
+                            <span class="font-dm text-muted text-[0.875rem] mt-1">CGPA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Education -->
+                <div class="flex flex-col justify-center lg:pl-10" data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="font-syne text-[2rem] font-bold text-navy mb-12 text-left">Education Journey</h2>
+                    
+                    <div class="flex flex-col space-y-12">
+                        <!-- Edu 1 -->
+                        <div class="relative pl-0 md:pl-6 leading-none">
+                            <div class="font-syne text-[3.5rem] text-terracotta opacity-20 absolute -top-8 -left-2 xl:-left-8 leading-none z-0">01</div>
+                            <div class="relative z-10 flex flex-col items-start">
+                                <div class="bg-amber text-navy font-dm font-bold text-[0.7rem] uppercase tracking-widest px-3 py-1 mb-4 rounded-[2px] leading-tight">2026 – Present</div>
+                                <h4 class="font-syne text-[1.1rem] text-navy font-bold mb-2">Rajarambapu Institute of Technology</h4>
+                                <h5 class="font-dm text-muted text-[1rem] leading-normal mb-4">B.Tech Computer Engineering</h5>
+                                <div class="border border-bordercolor bg-creamwarm text-navy font-dm text-sm font-medium px-4 py-2 rounded-[2px] mb-6">
+                                    CGPA: 8.94
+                                </div>
+                                <div class="w-full h-[1px] bg-bordercolor"></div>
+                            </div>
+                        </div>
+
+                        <!-- Edu 2 -->
+                        <div class="relative pl-0 md:pl-6 pt-2 leading-none">
+                            <div class="font-syne text-[3.5rem] text-terracotta opacity-20 absolute -top-6 -left-2 xl:-left-8 leading-none z-0">02</div>
+                            <div class="relative z-10 flex flex-col items-start">
+                                <div class="bg-amber text-navy font-dm font-bold text-[0.7rem] uppercase tracking-widest px-3 py-1 mb-4 rounded-[2px] leading-tight">2022 – 2024</div>
+                                <h4 class="font-syne text-[1.1rem] text-navy font-bold mb-2">JK Academy, Karad</h4>
+                                <h5 class="font-dm text-muted text-[1rem] leading-normal mb-6">HSC (PCMB) — 81.17%</h5>
+                                <div class="w-full h-[1px] bg-bordercolor"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SKILLS -->
+    <section id="skills" class="bg-cream py-24 border-t border-bordercolor/50">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0">
+            
+            <div class="flex items-end gap-6 mb-16" data-aos="fade-up" data-aos-duration="600">
+                <h2 class="text-fluid-h2 font-syne text-navy font-bold leading-none m-0">Skills Portfolio</h2>
+                <span class="font-dm font-mono text-terracotta text-sm hidden sm:inline-block pb-1">// what I work with</span>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <!-- R1: Languages -->
+                <div class="w-full bg-white shadow-[0_2px_12px_rgba(26,26,46,0.02)] border border-bordercolor p-8 rounded-[4px] flex flex-col md:flex-row md:items-center gap-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="md:w-[200px] shrink-0">
+                        <h3 class="font-syne uppercase tracking-[0.15em] text-sm text-muted">Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-white border border-bordercolor text-navy font-dm px-5 py-2 rounded-full cursor-default">C</span>
+                        <span class="bg-white border border-bordercolor text-navy font-dm px-5 py-2 rounded-full cursor-default">Java</span>
+                        <span class="bg-white border border-bordercolor text-navy font-dm px-5 py-2 rounded-full cursor-default">Python</span>
+                        <span class="bg-white border border-bordercolor text-navy font-dm px-5 py-2 rounded-full cursor-default">SQL</span>
+                        <span class="bg-white border border-bordercolor text-navy font-dm px-5 py-2 rounded-full cursor-default">HTML</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-[60%_auto] gap-6">
+                    <!-- R2: Col 1 -->
+                    <div class="bg-white shadow-[0_2px_12px_rgba(26,26,46,0.02)] border border-bordercolor p-8 rounded-[4px] flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="font-syne uppercase tracking-[0.15em] text-sm text-muted mb-6">Problem Solving</h3>
+                        <div class="flex flex-wrap items-center gap-3 mt-auto">
+                            <span class="bg-white border border-bordercolor text-navy font-dm px-5 py-2 rounded-full cursor-default text-sm sm:text-base">DSA using Java</span>
+                            <a href="https://leetcode.com/u/Yashraj_Jagatap/" target="_blank" class="bg-navy border border-navy text-amber font-dm px-5 py-2 rounded-full hover:bg-navy/90 transition-all font-medium flex items-center gap-2 text-sm sm:text-base">
+                                ⟨/⟩ LeetCode — 115+ Solved
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- R2: Col 2 -->
+                    <div class="bg-white shadow-[0_2px_12px_rgba(26,26,46,0.02)] border border-bordercolor p-8 rounded-[4px] flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                        <h3 class="font-syne uppercase tracking-[0.15em] text-sm text-muted mb-6">Data & Domain</h3>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="bg-white border border-bordercolor text-navy font-dm text-[0.85rem] px-4 py-1.5 rounded-full cursor-default">Web Dev</span>
+                            <span class="bg-white border border-bordercolor text-navy font-dm text-[0.85rem] px-4 py-1.5 rounded-full cursor-default">AI</span>
+                            <span class="bg-white border border-bordercolor text-navy font-dm text-[0.85rem] px-4 py-1.5 rounded-full cursor-default">Data Cleaning</span>
+                            <span class="bg-white border border-bordercolor text-navy font-dm text-[0.85rem] px-4 py-1.5 rounded-full cursor-default">Matplotlib</span>
+                            <span class="bg-white border border-bordercolor text-navy font-dm text-[0.85rem] px-4 py-1.5 rounded-full cursor-default">Seaborn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- R3: Soft Skills Text -->
+                <div class="w-full bg-white shadow-[0_2px_12px_rgba(26,26,46,0.02)] border border-bordercolor p-8 py-12 rounded-[4px]" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="font-syne uppercase tracking-[0.15em] text-sm text-muted mb-8 text-center sm:text-left">Soft Skills</h3>
+                    <div class="font-syne text-[1.5rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.8rem] font-bold text-navy leading-tight flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
+                        <span class="opacity-100">Leadership</span> 
+                        <span class="text-terracotta text-xl">·</span> 
+                        <span class="opacity-70">Communication</span> 
+                        <span class="text-terracotta text-xl">·</span> 
+                        <span class="opacity-100">Team Management</span> 
+                        <span class="text-terracotta text-xl">·</span> 
+                        <span class="opacity-50">Problem Solving</span> 
+                        <span class="text-terracotta text-xl">·</span> 
+                        <span class="opacity-70">Time Management</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. PROJECTS -->
+    <section id="projects" class="bg-creamwarm py-24 select-none">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0">
+            
+            <div class="flex flex-col items-center mb-16" data-aos="fade-up" data-aos-duration="600">
+                <h2 class="text-fluid-h2 font-syne text-navy font-bold m-0 mb-4">Select Works</h2>
+                <div class="w-[60px] h-[3px] bg-terracotta"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-6">
+                
+                <!-- Project 01 -->
+                <div class="project-card relative flex flex-col h-full bg-white" data-aos="fade-up" data-aos-delay="100">
+                    <div class="number-watermark">01</div>
+                    <div class="relative z-10 flex flex-col flex-grow">
+                        <!-- Spacer for absolute badges to avoid collisions -->
+                        <div class="h-6"></div>
+                        <h3 class="font-syne text-[1.1rem] font-bold text-navy mb-2">Cashless Canteen System</h3>
+                        <p class="font-dm text-[0.9rem] text-muted leading-[1.6] mb-6 flex-grow">Digital payment solution for RIT's canteen.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="project-tag">Web App</span>
+                            <span class="project-tag">Canteen</span>
+                            <span class="project-tag">Payments</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-5 border-t border-bordercolor flex gap-3 relative z-10 mt-auto">
+                        <a href="https://github.com/Yash-coder0/cashless-canteen" target="_blank" class="flex-1 text-center font-dm text-sm font-medium ghost-btn py-2 touch-target justify-center rounded-[2px] bg-transparent">GitHub</a>
+                        <a href="https://cashless-canteen.vercel.app/" target="_blank" class="flex-1 text-center bg-terracotta text-white font-syne font-semibold rounded-[2px] transition-colors hover:bg-terracotta-hover py-2 touch-target justify-center border-0">Live Demo</a>
+                    </div>
+                </div>
+
+                <!-- Project 02 (WEBATHON) -->
+                <div class="project-card relative flex flex-col h-full bg-white" data-aos="fade-up" data-aos-delay="200">
+                    <div class="number-watermark">02</div>
+                    <div class="relative z-10 flex flex-col flex-grow">
+                        <div class="absolute -top-3 left-0">
+                            <span class="bg-terracotta text-white font-dm font-bold text-[0.65rem] uppercase tracking-widest px-3 py-1 rounded-[2px]">WEBATHON</span>
+                        </div>
+                        <div class="h-6"></div>
+                        <h3 class="font-syne text-[1.1rem] font-bold text-navy mb-2">Bandhan Plus</h3>
+                        <p class="font-dm text-[0.9rem] text-muted leading-[1.6] mb-6 flex-grow">Matrimonial platform built at DYP COE Webathon, April 2026.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="project-tag">Webathon</span>
+                            <span class="project-tag">HTML/CSS/JS</span>
+                            <span class="project-tag">Matrimonial</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-5 border-t border-bordercolor flex gap-3 relative z-10 mt-auto">
+                        <a href="https://github.com/Yash-coder0/Bandhan-Plus" target="_blank" class="flex-1 text-center font-dm text-sm font-medium ghost-btn py-2 touch-target justify-center rounded-[2px] bg-transparent">GitHub</a>
+                        <button disabled class="flex-1 text-center bg-terracotta text-white font-syne font-semibold rounded-[2px] py-2 touch-target justify-center opacity-[0.35] cursor-not-allowed border-0 pointer-events-none">Live Demo</button>
+                    </div>
+                </div>
+
+                <!-- Project 03 -->
+                <div class="project-card relative flex flex-col h-full bg-white" data-aos="fade-up" data-aos-delay="300">
+                    <div class="number-watermark">03</div>
+                    <div class="relative z-10 flex flex-col flex-grow">
+                        <div class="h-6"></div>
+                        <h3 class="font-syne text-[1.1rem] font-bold text-navy mb-2">GreenSnap</h3>
+                        <p class="font-dm text-[0.9rem] text-muted leading-[1.6] mb-6 flex-grow">EVS tree plantation awareness with interactive storytelling.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="project-tag">Awareness</span>
+                            <span class="project-tag">EVS</span>
+                            <span class="project-tag">Web</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-5 border-t border-bordercolor flex gap-3 relative z-10 mt-auto">
+                        <a href="https://github.com/Yash-coder0/GreenSnap-final" target="_blank" class="flex-1 text-center font-dm text-sm font-medium ghost-btn py-2 touch-target justify-center rounded-[2px] bg-transparent">GitHub</a>
+                        <a href="https://green-snap-final.vercel.app/" target="_blank" class="flex-1 text-center bg-terracotta text-white font-syne font-semibold rounded-[2px] transition-colors hover:bg-terracotta-hover py-2 touch-target justify-center border-0">Live Demo</a>
+                    </div>
+                </div>
+
+                <!-- Project 04 (CLIENT WORK) -->
+                <div class="project-card relative flex flex-col h-full bg-white" data-aos="fade-up" data-aos-delay="400">
+                    <div class="number-watermark">04</div>
+                    <div class="relative z-10 flex flex-col flex-grow">
+                        <div class="absolute -top-3 left-0">
+                            <span class="bg-amber text-navy font-dm font-bold text-[0.65rem] uppercase tracking-widest px-3 py-1 rounded-[2px]">CLIENT</span>
+                        </div>
+                        <div class="h-6"></div>
+                        <h3 class="font-syne text-[1.1rem] font-bold text-navy mb-2">Prakruti Ayurved Chikitsalay</h3>
+                        <p class="font-dm text-[0.9rem] text-muted leading-[1.6] mb-6 flex-grow">Real client website for an Ayurvedic clinic — service listings and contact.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="project-tag">Client Work</span>
+                            <span class="project-tag">Healthcare</span>
+                            <span class="project-tag">HTML/CSS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-5 border-t border-bordercolor flex gap-3 relative z-10 mt-auto">
+                        <button disabled class="flex-1 text-center font-dm text-sm font-medium ghost-btn py-2 touch-target justify-center rounded-[2px] bg-transparent opacity-[0.35] cursor-not-allowed pointer-events-none border-bordercolor">GitHub</button>
+                        <a href="https://prakruti-ayurved-chikitsalay.netlify.app/" target="_blank" class="flex-1 text-center bg-terracotta text-white font-syne font-semibold rounded-[2px] transition-colors hover:bg-terracotta-hover py-2 touch-target justify-center border-0">Live Demo</a>
+                    </div>
+                </div>
+
+                <!-- Project 05 -->
+                <div class="project-card relative flex flex-col h-full bg-white" data-aos="fade-up" data-aos-delay="500">
+                    <div class="number-watermark">05</div>
+                    <div class="relative z-10 flex flex-col flex-grow">
+                        <div class="h-6"></div>
+                        <h3 class="font-syne text-[1.1rem] font-bold text-navy mb-2">Personal Finance Manager</h3>
+                        <p class="font-dm text-[0.9rem] text-muted leading-[1.6] mb-6 flex-grow">User-friendly personal finance tracking tool.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">Finance</span>
+                            <span class="project-tag">Tool</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-5 border-t border-bordercolor flex gap-3 relative z-10 mt-auto">
+                        <a href="https://github.com/Yash-coder0" target="_blank" class="flex-1 text-center font-dm text-sm font-medium ghost-btn py-2 touch-target justify-center rounded-[2px] bg-transparent">GitHub</a>
+                        <button disabled class="flex-1 text-center bg-terracotta text-white font-syne font-semibold rounded-[2px] py-2 touch-target justify-center opacity-[0.35] cursor-not-allowed border-0 pointer-events-none">Live Demo</button>
+                    </div>
+                </div>
+
+                <!-- Project 06 -->
+                <div class="project-card relative flex flex-col h-full bg-white" data-aos="fade-up" data-aos-delay="600">
+                    <div class="number-watermark">06</div>
+                    <div class="relative z-10 flex flex-col flex-grow">
+                        <div class="h-6"></div>
+                        <h3 class="font-syne text-[1.1rem] font-bold text-navy mb-2">IPL Data Analysis</h3>
+                        <p class="font-dm text-[0.9rem] text-muted leading-[1.6] mb-6 flex-grow">EDA and visualization of IPL dataset using Matplotlib & Seaborn.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">EDA</span>
+                            <span class="project-tag">Data Viz</span>
+                            <span class="project-tag">Kaggle</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-5 border-t border-bordercolor flex gap-3 relative z-10 mt-auto">
+                        <a href="https://github.com/Yash-coder0" target="_blank" class="flex-1 text-center font-dm text-sm font-medium ghost-btn py-2 touch-target justify-center rounded-[2px] bg-transparent">GitHub</a>
+                        <button disabled class="flex-1 text-center bg-terracotta text-white font-syne font-semibold rounded-[2px] py-2 touch-target justify-center opacity-[0.35] cursor-not-allowed border-0 pointer-events-none">Live Demo</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ACHIEVEMENTS -->
+    <section id="achievements" class="bg-white py-24 border-y border-bordercolor/50">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0">
+            
+            <div class="flex justify-end mb-16" data-aos="fade-up" data-aos-duration="600">
+                <h2 class="text-fluid-h2 font-syne text-navy font-bold leading-none text-right">Records & Roles</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+                <!-- Col 1: Academic -->
+                <div>
+                    <h3 class="font-syne text-[1rem] uppercase tracking-wider text-navy mb-8 border-b-[3px] border-terracotta pb-2 inline-block">Academic</h3>
+                    
+                    <div class="flex flex-col space-y-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white border border-bordercolor rounded-[4px] p-6 relative border-l-[3px] border-l-terracotta" data-aos="fade-up" data-aos-delay="100">
+                            <div class="absolute top-4 right-4 bg-navy text-amber font-syne text-[0.7rem] px-3 py-1 rounded-[2px]">Nov 2025</div>
+                            <h4 class="font-syne text-navy text-[1rem] font-bold mb-2 pb-1 pr-20">Sangli Cyber Police Hackathon 2025</h4>
+                            <p class="font-dm text-muted text-[0.875rem] mb-2">Role: Team Leader | Team: Secure Panthers</p>
+                            <p class="font-dm text-muted text-[0.875rem] m-0">Developed frontend for CATS (Complaint & Application Tracking System)</p>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="bg-white border border-bordercolor rounded-[4px] p-6 relative border-l-[3px] border-l-terracotta" data-aos="fade-up" data-aos-delay="200">
+                            <div class="absolute top-4 right-4 bg-navy text-amber font-syne text-[0.7rem] px-3 py-1 rounded-[2px]">Oct 2024</div>
+                            <h4 class="font-syne text-navy text-[1rem] font-bold mb-2 pb-1 pr-20">Adominia Product Pitching</h4>
+                            <p class="font-dm text-muted text-[0.875rem] m-0">Product pitching competition by MBA Department</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 2: Community -->
+                <div>
+                    <h3 class="font-syne text-[1rem] uppercase tracking-wider text-navy mb-8 border-b-[3px] border-terracotta pb-2 inline-block">Community</h3>
+                    
+                    <div class="flex flex-col space-y-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white border border-bordercolor rounded-[4px] p-6 relative border-l-[3px] border-l-terracotta" data-aos="fade-up" data-aos-delay="300">
+                            <div class="absolute top-4 right-4 bg-navy text-amber font-syne text-[0.7rem] px-3 py-1 rounded-[2px]">April 2025</div>
+                            <h4 class="font-syne text-navy text-[1rem] font-bold mb-2 pb-1 pr-20">Oyster Code Club, RIT</h4>
+                            <p class="font-dm text-muted text-[0.875rem] mb-2 font-medium">Active Coding Club Member</p>
+                            <ul class="font-dm text-muted text-[0.875rem] list-disc list-outside ml-[1.1rem] m-0 space-y-1">
+                                <li>Managed events: Domainophile, C Marathon</li>
+                                <li>Regular coding competition participant</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="bg-white border border-bordercolor rounded-[4px] p-6 relative border-l-[3px] border-l-terracotta" data-aos="fade-up" data-aos-delay="400">
+                            <div class="absolute top-4 right-4 bg-navy text-amber font-syne text-[0.7rem] px-3 py-1 rounded-[2px]">Jan 2026</div>
+                            <h4 class="font-syne text-navy text-[1rem] font-bold mb-2 pb-1 pr-20">HackerRank Campus Club</h4>
+                            <p class="font-dm text-muted text-[0.875rem] mb-2 font-medium">Social Media Team Member</p>
+                            <ul class="font-dm text-muted text-[0.875rem] list-disc list-outside ml-[1.1rem] m-0 space-y-1">
+                                <li>Manages club social handles</li>
+                                <li>Creates event reels (HACKERRANK CODEPULSE)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="bg-cream py-24">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+                
+                <!-- Left: Info -->
+                <div class="flex flex-col justify-center" data-aos="fade-right" data-aos-delay="100">
+                    <h2 class="font-syne text-[2rem] text-navy font-bold mb-4">Let's Connect</h2>
+                    <p class="font-dm text-muted text-[1rem] mb-10 max-w-[320px]">
+                        Whether it's a project, an opportunity, or just a hello — my inbox is always open.
+                    </p>
+                    
+                    <div class="flex flex-col space-y-4">
+                        <a href="https://www.linkedin.com/in/yashraj-jagatap/" target="_blank" class="social-square-link flex items-center gap-4">
+                            <div class="social-square"><i class="fa-brands fa-linkedin-in text-sm"></i></div>
+                            <span class="social-text font-dm text-navy text-[1rem] transition-colors">LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/Yash-coder0" target="_blank" class="social-square-link flex items-center gap-4">
+                            <div class="social-square"><i class="fa-brands fa-github text-sm"></i></div>
+                            <span class="social-text font-dm text-navy text-[1rem] transition-colors">GitHub</span>
+                        </a>
+                        <a href="https://leetcode.com/u/Yashraj_Jagatap/" target="_blank" class="social-square-link flex items-center gap-4">
+                            <div class="social-square"><i class="fas fa-code text-sm"></i></div>
+                            <span class="social-text font-dm text-navy text-[1rem] transition-colors">LeetCode</span>
+                        </a>
+                        <a href="https://www.instagram.com/yaitsyashraj" target="_blank" class="social-square-link flex items-center gap-4">
+                            <div class="social-square"><i class="fa-brands fa-instagram text-sm"></i></div>
+                            <span class="social-text font-dm text-navy text-[1rem] transition-colors">Instagram</span>
+                        </a>
+                        <a href="mailto:ypjagatap5427@gmail.com" class="social-square-link flex items-center gap-4">
+                            <div class="social-square"><i class="fa-solid fa-envelope text-sm"></i></div>
+                            <span class="social-text font-dm text-navy text-[1rem] transition-colors">ypjagatap5427@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div data-aos="fade-left" data-aos-delay="200">
+                    <div class="bg-white border border-bordercolor rounded-[8px] p-8 shadow-[0_2px_12px_rgba(26,26,46,0.06)] relative overflow-hidden">
+                        
+                        <!-- Success Toast Space inside form area -->
+                        <div id="form-toast" class="hidden bg-cream text-terracotta mb-6 p-4 rounded-[4px] border border-terracotta/30 text-center font-dm font-medium shadow-sm">
+                            <i class="fa-solid fa-circle-check mr-2"></i> Message sent! I'll get back to you soon.
+                        </div>
+
+                        <form id="contactForm" action="https://formspree.io/f/YOUR_CONTACT_FORM_ID" method="POST" class="flex flex-col space-y-4">
+                            <input type="text" name="name" placeholder="Name" required class="bg-cream border-[1.5px] border-bordercolor rounded-[4px] text-navy font-dm outline-none px-[16px] py-[12px] w-full transition-shadow">
+                            <input type="email" name="email" placeholder="Email" required class="bg-cream border-[1.5px] border-bordercolor rounded-[4px] text-navy font-dm outline-none px-[16px] py-[12px] w-full transition-shadow">
+                            <input type="text" name="subject" placeholder="Subject" required class="bg-cream border-[1.5px] border-bordercolor rounded-[4px] text-navy font-dm outline-none px-[16px] py-[12px] w-full transition-shadow">
+                            <textarea name="message" rows="5" placeholder="Message" required class="bg-cream border-[1.5px] border-bordercolor rounded-[4px] text-navy font-dm outline-none px-[16px] py-[12px] w-full resize-none transition-shadow"></textarea>
+                            
+                            <button type="submit" class="w-full bg-terracotta text-white font-syne uppercase tracking-[0.08em] rounded-[4px] py-3 touch-target justify-center hover:bg-terracotta-hover transition-colors mt-2 border-0">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy border-t border-[rgba(232,98,42,0.3)] py-8 relative overflow-hidden">
+        
+        <!-- Watermark Monogram -->
+        <div class="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 font-syne text-[8rem] text-white opacity-[0.03] pointer-events-none select-none z-0 tracking-tighter w-full text-center">
+            YJ.
+        </div>
+
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0 flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
+            <p class="font-dm text-muted text-[0.875rem] m-0 text-center md:text-left">
+                © 2026 Yashraj Jagatap <span class="text-terracotta mx-2">·</span> Built with curiosity and strong coffee.
+            </p>
+            <div class="flex space-x-4">
+                <a href="https://www.linkedin.com/in/yashraj-jagatap/" target="_blank" class="contact-icon-square social-square !border-[rgba(255,255,255,0.1)] !bg-[rgba(255,255,255,0.06)] hover:!bg-[rgba(232,98,42,0.15)] hover:!border-[rgba(232,98,42,0.4)] hover:!text-terracotta"><i class="fa-brands fa-linkedin-in text-sm text-[rgba(255,255,255,0.7)] group-hover:text-terracotta"></i></a>
+                <a href="https://github.com/Yash-coder0" target="_blank" class="contact-icon-square social-square !border-[rgba(255,255,255,0.1)] !bg-[rgba(255,255,255,0.06)] hover:!bg-[rgba(232,98,42,0.15)] hover:!border-[rgba(232,98,42,0.4)] hover:!text-terracotta"><i class="fa-brands fa-github text-sm text-[rgba(255,255,255,0.7)] group-hover:text-terracotta"></i></a>
+                <a href="mailto:ypjagatap5427@gmail.com" class="contact-icon-square social-square !border-[rgba(255,255,255,0.1)] !bg-[rgba(255,255,255,0.06)] hover:!bg-[rgba(232,98,42,0.15)] hover:!border-[rgba(232,98,42,0.4)] hover:!text-terracotta"><i class="fa-solid fa-envelope text-sm text-[rgba(255,255,255,0.7)] group-hover:text-terracotta"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- REGULAR CUSTOM OVERLAY FOR RESUME REQUEST -->
+    <div id="resume-overlay">
+        <div class="resume-card shadow-[0_15px_60px_rgba(26,26,46,0.3)]">
+            <!-- Close Button -->
+            <button id="resume-close" class="absolute top-6 right-6 text-navy hover:text-terracotta text-2xl outline-none border-0 bg-transparent transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div id="resume-form-container">
+                <h3 class="font-syne text-[1.5rem] text-navy font-bold mb-2 pr-6">Request Resume</h3>
+                <p class="font-dm text-muted text-[0.9rem] mb-8">
+                    Enter your details below. I'll share my resume with you shortly.
+                </p>
+
+                <form id="resumeForm" action="https://formspree.io/f/YOUR_RESUME_FORM_ID" method="POST" class="flex flex-col space-y-4">
+                    <input type="text" name="name" placeholder="Your Name" required class="bg-cream border border-navy rounded-[4px] text-navy font-dm outline-none focus:border-terracotta px-4 py-3 w-full">
+                    <input type="email" name="email" placeholder="Your Email" required class="bg-cream border border-navy rounded-[4px] text-navy font-dm outline-none focus:border-terracotta px-4 py-3 w-full">
+                    
+                    <div class="relative">
+                        <select name="purpose" required class="appearance-none bg-cream border border-navy rounded-[4px] text-navy font-dm outline-none focus:border-terracotta px-4 py-3 w-full pr-10 cursor-pointer">
+                            <option value="" disabled selected class="text-navy/40">Purpose</option>
+                            <option value="Hiring">Hiring</option>
+                            <option value="Collaboration">Collaboration</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-navy text-sm">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-terracotta text-white font-syne rounded-[4px] py-3 mt-4 hover:bg-terracotta-hover transition-colors border-0 font-medium">
+                        Send Request
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success State -->
+            <div id="resume-success-container" class="hidden text-center py-6">
+                <i class="fa-solid fa-circle-check text-[2rem] text-amber mb-4"></i>
+                <h4 class="font-syne text-[1.2rem] text-navy font-bold mb-2">Request received!</h4>
+                <p class="font-dm text-navy text-[0.95rem] m-0">
+                    You'll receive the resume link at your email shortly.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Script inclusion (Must be right above body) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
